@@ -1,0 +1,46 @@
+[
+  {
+    "id": "-qioj2eP59",
+    "inventoryCode": "GP-000004",
+    "type": "MONITORES",
+    "brand": "LG",
+    "model": "19 Flat",
+    "location": "Palacio San Martin",
+    "responsible": "Silvita",
+    "deletedAt": "2026-07-13T13:20:58.973Z",
+    "deletedBy": "Admin"
+  },
+  {
+    "id": "SY341RUC-Z",
+    "inventoryCode": "GP-000003",
+    "type": "MONITORES",
+    "brand": "TELEFUNKEN",
+    "model": "19 flat very flat",
+    "location": "Palacio San Martin",
+    "responsible": "Silvita",
+    "deletedAt": "2026-07-13T12:27:53.401Z",
+    "deletedBy": "Admin"
+  },
+  {
+    "id": "N7c1mih8ch",
+    "inventoryCode": "001",
+    "type": "IMPRESORA",
+    "brand": "HP",
+    "model": "1606",
+    "location": "Palacio San Martin",
+    "responsible": "Silvita",
+    "deletedAt": "2026-07-13T11:39:25.101Z",
+    "deletedBy": "Admin"
+  },
+  {
+    "id": "X_8uXpfbrD",
+    "inventoryCode": "GP-000002",
+    "type": "CPU",
+    "brand": "TEST-BRAND",
+    "model": "TEST-MODEL",
+    "location": "TEST-LOC",
+    "responsible": "TEST-RESP",
+    "deletedAt": "2026-07-13T11:38:15.050Z",
+    "deletedBy": "Admin"
+  }
+]

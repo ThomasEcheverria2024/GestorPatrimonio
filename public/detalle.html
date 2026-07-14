@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ficha de elemento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="detail-page">
+    <main class="print-card" id="print-card">
+      <header class="print-header">
+        <img src="/logo-olavarria.png" alt="Olavarría Municipio" class="brand-logo brand-logo-print js-municipio-logo" />
+        <div class="print-title-wrap">
+          <h1>Ficha patrimonial</h1>
+          <p id="asset-title">Cargando elemento...</p>
+        </div>
+        <button type="button" class="btn btn-theme js-theme-toggle" aria-pressed="false">Modo dark</button>
+      </header>
+
+      <section class="print-grid" id="asset-fields"></section>
+
+      <section class="qr-zone">
+        <img id="asset-qr" alt="QR del elemento" />
+        <p>Escaneá este QR para ver la ficha digital completa.</p>
+      </section>
+
+      <footer class="print-footer">
+        <small id="updated-at"></small>
+      </footer>
+    </main>
+
+    <script src="/auth-client.js"></script>
+    <script src="/theme.js" defer></script>
+    <script src="/logo-fallback.js" defer></script>
+    <script src="/detail.js" defer></script>
+  </body>
+</html>

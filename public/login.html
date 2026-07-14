@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Gestor Patrimonial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <div class="login-logo-stack">
+        <img src="/logo-olavarria.png" alt="Olavarría Municipio" class="login-logo js-municipio-logo" />
+      </div>
+
+      <section class="login-card panel">
+        <div class="login-head">
+          <h2>Gestor Patrimonial</h2>
+          <p class="subtitle">Área de Sistemas - Municipalidad</p>
+        </div>
+
+        <form id="login-form" class="asset-form">
+          <label class="login-label">
+            Usuario
+            <input type="text" name="username" required autocomplete="username" />
+          </label>
+
+          <label class="login-label">
+            Contraseña
+            <input type="password" name="password" required autocomplete="current-password" />
+          </label>
+
+          <div id="slide-login" class="slide-login" role="button" tabindex="0" aria-label="Deslizar para iniciar sesión">
+            <span class="slide-login-track-text">Deslizá para ingresar</span>
+            <span id="slide-thumb" class="slide-login-thumb">→</span>
+          </div>
+
+          <button type="submit" id="classic-login-btn" class="login-hidden-submit">Ingresar</button>
+          <p id="login-message" class="form-message" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/auth-client.js"></script>
+    <script src="/theme.js" defer></script>
+    <script src="/logo-fallback.js" defer></script>
+    <script src="/login.js" defer></script>
+  </body>
+</html>

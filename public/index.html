@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestor Patrimonial de Sistemas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <img src="/logo-olavarria.png" alt="Olavarría Municipio" class="brand-logo js-municipio-logo" />
+          <div class="brand-text">
+            <p class="brand-kicker">Municipio</p>
+            <h1>Gestor Patrimonial de Sistemas</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="current-user" class="current-user"></span>
+          <button type="button" class="btn js-logout-btn">Cerrar sesión</button>
+          <button type="button" class="btn btn-theme js-theme-toggle" aria-pressed="false">Modo dark</button>
+        </div>
+      </div>
+      <p class="subtitle">Alta de elementos, QR por activo y ficha imprimible</p>
+    </header>
+
+    <main class="layout">
+      <section class="tabs-shell">
+        <nav class="tabs-nav" aria-label="Secciones del gestor">
+          <button type="button" class="tab-btn is-active" data-tab-target="tab-new">Nuevo elemento</button>
+          <button type="button" class="tab-btn" data-tab-target="tab-list">Elementos cargados</button>
+          <button type="button" class="tab-btn" data-tab-target="tab-users">Usuarios</button>
+        </nav>
+
+        <section id="tab-new" class="tab-panel is-active">
+          <section class="panel form-panel">
+            <h2>Nuevo elemento</h2>
+            <p id="edit-hint" class="edit-hint" hidden></p>
+            <form id="asset-form" class="asset-form">
+              <div class="field-grid">
+                <label>
+                  Tipo *
+                  <select name="type" required>
+                    <option value="">Seleccionar...</option>
+                    <option>MONITORES</option>
+                    <option>CPU</option>
+                    <option>ROUTER</option>
+                    <option>SWITCH</option>
+                    <option>TABLET</option>
+                    <option>TV</option>
+                    <option>UPS</option>
+                    <option>IMPRESORA</option>
+                    <option>Otro</option>
+                  </select>
+                </label>
+
+                <label>
+                  Marca *
+                  <input name="brand" required />
+                </label>
+
+                <label>
+                  Modelo *
+                  <input name="model" required />
+                </label>
+
+                <label>
+                  Nro. serie
+                  <input name="serialNumber" />
+                </label>
+
+                <label>
+                  Código patrimonial (automático)
+                  <input name="inventoryCode" readonly aria-readonly="true" placeholder="Se genera automáticamente" />
+                </label>
+
+                <label>
+                  Ubicación *
+                  <input name="location" required placeholder="Ej: Palacio Municipal - Piso 1" />
+                </label>
+
+                <label>
+                  Área / Dependencia
+                  <input name="area" placeholder="Ej: Sistemas" />
+                </label>
+
+                <label>
+                  Responsable *
+                  <input name="responsible" required placeholder="Nombre y apellido" />
+                </label>
+
+                <label>
+                  Fecha de compra
+                  <input type="date" name="purchaseDate" />
+                </label>
+
+                <label>
+                  Estado
+                  <select name="status">
+                    <option>Activo</option>
+                    <option>En reparación</option>
+                    <option>De baja</option>
+                  </select>
+                </label>
+              </div>
+
+              <label>
+                Observaciones
+                <textarea name="notes" rows="3"></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" id="save-btn" class="btn btn-primary">Guardar elemento</button>
+                <button type="button" id="cancel-edit-btn" class="btn" hidden>Cancelar edición</button>
+              </div>
+              <p id="form-message" class="form-message" role="status"></p>
+            </form>
+          </section>
+        </section>
+
+        <section id="tab-list" class="tab-panel">
+          <section class="panel list-panel">
+            <div class="list-head">
+              <div class="list-title-wrap">
+                <h2>Elementos cargados</h2>
+                <span id="asset-count" class="asset-count">0</span>
+              </div>
+              <div class="list-tools">
+                <input id="search-input" type="search" placeholder="Buscar por codigo, marca, modelo, ubicacion..." />
+                <select id="type-filter" aria-label="Filtrar por tipo">
+                  <option value="">Todos los tipos</option>
+                  <option>MONITORES</option>
+                  <option>CPU</option>
+                  <option>ROUTER</option>
+                  <option>SWITCH</option>
+                  <option>TABLET</option>
+                  <option>TV</option>
+                  <option>UPS</option>
+                  <option>IMPRESORA</option>
+                  <option>Otro</option>
+                </select>
+                <button id="reload-btn" class="btn">Actualizar</button>
+              </div>
+            </div>
+
+            <div id="deletion-alert" class="deletion-alert" hidden>
+              <p class="deletion-alert-text">
+                Se eliminaron <strong id="deletion-count">0</strong> elementos del inventario.
+              </p>
+              <button type="button" id="show-deletions-btn" class="btn btn-small">Ver eliminados</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tipo</th>
+                    <th>Código</th>
+                    <th>Marca / Modelo</th>
+                    <th>Ubicación</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="assets-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="tab-users" class="tab-panel">
+          <section class="panel users-panel">
+            <h2>Usuarios</h2>
+            <p class="subtitle">Crear nuevas cuentas para acceder al sistema.</p>
+
+            <form id="user-form" class="asset-form">
+              <div class="field-grid">
+                <label>
+                  Usuario
+                  <input name="username" required minlength="3" />
+                </label>
+
+                <label>
+                  Contraseña
+                  <input type="password" name="password" required minlength="6" />
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Crear usuario</button>
+              <p id="user-message" class="form-message" role="status"></p>
+            </form>
+
+            <div class="table-wrap users-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Usuario</th>
+                    <th>Creado</th>
+                  </tr>
+                </thead>
+                <tbody id="users-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <template id="asset-row-template">
+      <tr>
+        <td data-field="type"></td>
+        <td data-field="inventoryCode"></td>
+        <td data-field="brandModel"></td>
+        <td data-field="location"></td>
+        <td>
+          <div class="action-row">
+            <a class="btn btn-small" data-action="view" target="_blank" rel="noopener">Ver</a>
+            <a class="btn btn-small btn-label" data-action="label" target="_blank" rel="noopener">Imprimir etiqueta</a>
+            <button class="btn btn-small" data-action="edit">Editar</button>
+            <a class="btn btn-small" data-action="qr" target="_blank" rel="noopener">QR</a>
+            <button class="btn btn-small btn-danger" data-action="delete">Eliminar</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <script src="/auth-client.js"></script>
+    <script src="/theme.js" defer></script>
+    <script src="/logo-fallback.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
