@@ -914,70 +914,77 @@ tbody tr:hover {
 }
 
 .asset-label {
-  --label-width: 62mm;
-  --label-height: 40mm;
+  --label-width: 50mm;
+  --label-height: 20mm;
   width: var(--label-width);
   height: var(--label-height);
   background: #fff;
   border: 1px solid #bccfe7;
-  border-radius: 3mm;
-  display: grid;
-  grid-template-columns: 1fr 24mm;
-  gap: 2mm;
-  padding: 2.2mm;
+  border-radius: 1mm;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5mm;
+  padding: 1mm 1.5mm;
   box-shadow: 0 8px 20px rgba(16, 37, 65, 0.12);
 }
 
 .asset-label-meta {
+  order: 2;
   min-width: 0;
+  flex: 1;
   display: grid;
-  align-content: start;
-  gap: 1mm;
+  align-content: center;
+  justify-items: start;
+  gap: 0.5mm;
+  text-align: left;
 }
 
 .label-logo {
-  width: 14mm;
-  height: 14mm;
-  object-fit: contain;
+  /* No entra en una etiqueta de 20mm de alto: se oculta */
+  display: none;
 }
 
 .asset-label h1 {
   margin: 0;
-  font-size: 11.5pt;
-  line-height: 1.05;
+  font-size: 8.5pt;
+  line-height: 1.1;
   color: #0f2a4a;
   font-family: "Space Grotesk", "Outfit", sans-serif;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  width: 100%;
 }
 
 .asset-label p {
   margin: 0;
-  font-size: 8pt;
+  font-size: 6pt;
   line-height: 1.15;
   color: #244a72;
   overflow: hidden;
   text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
+  width: 100%;
 }
 
 .asset-label-qr-wrap {
+  order: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
 }
 
 .asset-label-qr {
-  width: 22mm;
-  height: 22mm;
+  width: 16mm;
+  height: 16mm;
   object-fit: contain;
   background: #fff;
   border: 0.2mm solid #b7cbe6;
-  padding: 1mm;
+  padding: 0.5mm;
 }
 
 :root[data-theme="dark"] .asset-label {
@@ -1072,7 +1079,7 @@ tbody tr:hover {
   }
 
   @page {
-    size: 62mm 40mm;
+    size: 50mm 20mm;
     margin: 0;
   }
 
@@ -1088,8 +1095,8 @@ tbody tr:hover {
   }
 
   .asset-label {
-    width: 62mm;
-    height: 40mm;
+    width: 50mm;
+    height: 20mm;
     border: none;
     border-radius: 0;
     box-shadow: none;
